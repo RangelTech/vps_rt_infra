@@ -27,7 +27,11 @@ services:
     image: evoapicloud/evolution-api:v2.3.7@sha256:1bd8afc4a6cf48822e6cf02469aeae7bd35a12a6b616eacd1291926307f4d339
     container_name: pitadorvip-evolution
     restart: unless-stopped
-    env_file: /opt/platform/secrets/pitadorvip.env
+    # pitadorvip-evolution.env = HTTPS_PROXY/HTTP_PROXY/NO_PROXY do proxy SP: o axios da Evolution busca a versão do WhatsApp
+    # Web sem agente e, com a saída direta cortada pelo firewall, ficava pendurado sem gerar QR (medido em 29/11/2026)
+    env_file:
+      - /opt/platform/secrets/pitadorvip.env
+      - /opt/platform/secrets/pitadorvip-evolution.env
     environment:
       SERVER_URL: http://pitadorvip-evolution:8080
       DEL_INSTANCE: "false"
