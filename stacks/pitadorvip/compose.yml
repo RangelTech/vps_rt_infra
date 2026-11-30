@@ -19,7 +19,9 @@ services:
       timeout: 5s
       retries: 10
     logging: { driver: json-file, options: { max-size: 5m, max-file: "2" } }
-    networks: [interna]
+    networks:
+      interna:
+        aliases: [pitadorvip-db]   # nome usado no DATABASE_URL e no DATABASE_CONNECTION_URI
 
   evolution:
     image: evoapicloud/evolution-api:v2.3.7@sha256:1bd8afc4a6cf48822e6cf02469aeae7bd35a12a6b616eacd1291926307f4d339
