@@ -1,0 +1,17 @@
+service=pitadorvip
+stack=pitadorvip
+compose_service=web
+image_only=
+layer=B
+repo=RangelTech/pitadorvip
+version=v0.1.0
+commit=b8dc78b
+artifact_url=https://github.com/RangelTech/pitadorvip/releases/download/v0.1.0/image.tar.gz
+artifact_sha256=061b14e882b73e99651912258d23e929d2664b81dd0b1e106668a87aa5dbbdd1
+image_id=sha256:174fdb963b34e9fb0b1b49019ab8eb36a3eba8578562c374c2d5ed62fa6b5ee0
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=60
+env_required=DATABASE_URL,CAKTO_CLIENT_ID,CAKTO_CLIENT_SECRET,CAKTO_WEBHOOK_SECRET,PITADOR_ADMIN_SENHA,PITADOR_SESSAO_SAL,EVOLUTION_API_KEY
+previous_version=
+previous_image_id=
