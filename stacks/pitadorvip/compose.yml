@@ -34,6 +34,7 @@ services:
       - /opt/platform/secrets/pitadorvip-evolution.env
     environment:
       SERVER_URL: http://pitadorvip-evolution:8080
+      NODE_OPTIONS: --require /evolution/proxy-boot.js
       DEL_INSTANCE: "false"
       LANGUAGE: pt-BR
       # a sessão aparece em "Aparelhos conectados" como um navegador comum (não "Evolution API")
@@ -54,6 +55,7 @@ services:
       TELEMETRY_ENABLED: "false"
     volumes:
       - /opt/platform/data/pitadorvip/evolution:/evolution/instances
+      - ./proxy-boot.js:/evolution/proxy-boot.js:ro
     depends_on:
       db: { condition: service_healthy }
     mem_limit: 1g
