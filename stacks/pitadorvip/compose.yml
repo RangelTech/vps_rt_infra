@@ -6,7 +6,7 @@
 name: pitadorvip
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     container_name: evolution-pg-pitadorvip
     restart: unless-stopped
     env_file: /opt/platform/secrets/pitadorvip.env
@@ -22,7 +22,7 @@ services:
     networks: [interna]
 
   evolution:
-    image: evoapicloud/evolution-api:v2.3.7
+    image: evoapicloud/evolution-api:v2.3.7@sha256:1bd8afc4a6cf48822e6cf02469aeae7bd35a12a6b616eacd1291926307f4d339
     container_name: pitadorvip-evolution
     restart: unless-stopped
     env_file: /opt/platform/secrets/pitadorvip.env
