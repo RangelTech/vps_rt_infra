@@ -20,6 +20,9 @@ services:
       CAIXAI_IA_URL: https://qwen.rangeltech.net/v1   # rt-geral com chamada de função (o Hermes não repassa ferramentas de fora)
       CAIXAI_IA_MODELO: rt-geral
       CAIXAI_COBRANCA: "1"
+      # loja online (spec 67 §29): endereço público da loja. Até o certificado coringa *.loja.rangeltech.net (DNS-01) entrar,
+      # a loja abre pelo caminho; depois: https://{apelido}.loja.rangeltech.net
+      CAIXAI_LOJA_URL: "https://caixai.rangeltech.net/#/loja/{apelido}"
       CAIXAI_DOWNLOADS: /app/downloads   # instaladores do app (servidos em /baixar/)
     volumes:
       - /opt/platform/data/caixai/downloads:/app/downloads:ro
