@@ -82,6 +82,8 @@ produtos:
       hosts: [qwen.rangeltech.net, api.segundocerebro.pro, painel.rangeltech.net], infisical: { projeto: qwen, pasta: llm-access }, kuma: qwen }
   - { id: autoai, nome: "AutoAI", tipo: em_teste, servico: autoai, repositorio: RangelTech/autoai,
       hosts: [autoai.rangeltech.net], infisical: { projeto: rt-produtos, pasta: autoai }, kuma: autoai }
+  - { id: pitadorvip, nome: "Pitador VIP", tipo: em_teste, servico: pitadorvip, repositorio: RangelTech/pitadorvip,
+      hosts: [pitadorvip.rangeltech.net], infisical: { projeto: rt-produtos, pasta: pitadorvip }, kuma: pitadorvip }
   - { id: luar, nome: "LUAR", tipo: em_preparo, servico: chatwoot-rails, repositorio: RangelTech/luar_chatwoot,
       hosts: [ia.rangeltech.net, luar.rangeltech.net, chat.rangeltech.net, conector.rangeltech.net, bridge.rangeltech.net],
       infisical: { projeto: luar, pasta: chatwoot-rails }, kuma: luar }

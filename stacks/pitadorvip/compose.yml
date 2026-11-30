@@ -1,0 +1,98 @@
+# Pitador VIP (spec 71): rifa do Mustang do Fernando Callacio + Grupo VIP da Catira. Imagem por release do repo RangelTech/pitadorvip.
+# web (FastAPI) + evolution-pg-pitadorvip (Postgres 16: banco `pitador`, Evolution no schema `evolution`; o nome entra no backup
+# noturno pelo PG_INCLUDE do scripts/backup.sh) + Evolution API v2 (WhatsApp do Fernando, instância `pitador`).
+# Segredos em /opt/platform/secrets/pitadorvip.env (Infisical rt-produtos/pitadorvip). Camada B. Deploy: deploy.yml (service=pitadorvip).
+# WhatsApp = rede social: a Evolution sai SÓ pelo proxy SP (proxy na instância + firewall RT-PROXY-SP na rede pitadorvip_egress).
+name: pitadorvip
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: evolution-pg-pitadorvip
+    restart: unless-stopped
+    env_file: /opt/platform/secrets/pitadorvip.env
+    volumes:
+      - /opt/platform/data/pitadorvip/pg:/var/lib/postgresql/data
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pitador -d pitador"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "2" } }
+    networks: [interna]
+
+  evolution:
+    image: evoapicloud/evolution-api:v2.3.7
+    container_name: pitadorvip-evolution
+    restart: unless-stopped
+    env_file: /opt/platform/secrets/pitadorvip.env
+    environment:
+      SERVER_URL: http://pitadorvip-evolution:8080
+      DEL_INSTANCE: "false"
+      LANGUAGE: pt-BR
+      # a sessão aparece em "Aparelhos conectados" como um navegador comum (não "Evolution API")
+      CONFIG_SESSION_PHONE_CLIENT: Windows
+      CONFIG_SESSION_PHONE_NAME: Chrome
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_CLIENT_NAME: pitadorvip
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
+      DATABASE_SAVE_MESSAGE_UPDATE: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+      QRCODE_LIMIT: "10"
+      LOG_LEVEL: ERROR,WARN
+      TELEMETRY_ENABLED: "false"
+    volumes:
+      - /opt/platform/data/pitadorvip/evolution:/evolution/instances
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 1g
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    networks: [interna, pitadorvip_egress]
+
+  web:
+    image: ${PITADORVIP_IMAGE:?imagem definida pelo scripts/deploy.sh a partir de releases/pitadorvip.lock}
+    container_name: pitadorvip
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    env_file: /opt/platform/secrets/pitadorvip.env
+    environment:
+      PITADOR_BASE_URL: https://pitadorvip.rangeltech.net
+      EVOLUTION_URL: http://pitadorvip-evolution:8080
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 1g
+    cpus: 2
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks: [public, interna]
+    labels:
+      - rt.service=pitadorvip
+      - rt.layer=B
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.services.pitadorvip.loadbalancer.server.port=8000
+      - traefik.http.routers.pitadorvip.rule=Host(`pitadorvip.rangeltech.net`)
+      - traefik.http.routers.pitadorvip.entrypoints=websecure
+      - traefik.http.routers.pitadorvip.tls.certresolver=letsencrypt
+      - traefik.http.routers.pitadorvip.service=pitadorvip
+networks:
+  public:
+    external: true
+  interna:
+    driver: bridge
+    internal: true     # banco e Evolution sem saída direta; só a web fala com eles
+  pitadorvip_egress:
+    name: pitadorvip_egress
+    driver: bridge     # única saída da Evolution: o firewall RT-PROXY-SP só deixa ir ao proxy SP

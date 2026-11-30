@@ -363,6 +363,14 @@
       "compose_service": "web",
       "layer": "B",
       "manifest_asset": "release-manifest.json"
+    },
+    {
+      "service": "pitadorvip",
+      "repo": "RangelTech/pitadorvip",
+      "stack": "pitadorvip",
+      "compose_service": "web",
+      "layer": "B",
+      "manifest_asset": "release-manifest.json"
     }
   ]
 }

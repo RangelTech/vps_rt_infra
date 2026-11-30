@@ -25,6 +25,7 @@ locals {
     "posta-ai|A"       = { name = "posta-ai", type = "A", ttl = 300, value = var.vps_ip }
     "viralizai.fael|A" = { name = "viralizai.fael", type = "A", ttl = 300, value = var.vps_ip } # so o Viralizai continua no dominio do Fael (spec 57 2.1)
     "viralizai|A"      = { name = "viralizai", type = "A", ttl = 300, value = var.vps_ip }
+    "pitadorvip|A"     = { name = "pitadorvip", type = "A", ttl = 300, value = var.vps_ip } # rifa do Mustang do Fernando (spec 71); depois vai para pitadorvip.online
     "posta-insta|A"    = { name = "posta-insta", type = "A", ttl = 300, value = var.vps_ip }
     "posta-face|A"     = { name = "posta-face", type = "A", ttl = 300, value = var.vps_ip }
     "posta-tiktok|A"   = { name = "posta-tiktok", type = "A", ttl = 300, value = var.vps_ip }
