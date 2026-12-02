@@ -33,7 +33,7 @@ services:
       - /opt/platform/secrets/rt-admin.env
     environment:
       VIRALIZAI_DADOS: /data
-      VIRALIZAI_BASE_URL: https://viralizai.rangeltech.net
+      VIRALIZAI_BASE_URL: https://faelrendaextra.online   # domínio do Fael (spec 47f, 01/12/2026)
       VIRALIZAI_LLM_MODELO: rt-geral
       VIRALIZAI_DEMO_EMAIL: demo@rangeltech.net
       VIRALIZAI_PROXY: socks5://viralizai-warp:1080
@@ -62,10 +62,36 @@ services:
       - traefik.enable=true
       - traefik.docker.network=public
       - traefik.http.services.viralizai.loadbalancer.server.port=8000
-      - traefik.http.routers.viralizai.rule=Host(`viralizai.rangeltech.net`) || Host(`viralizai.fael.rangeltech.net`)
+      - traefik.http.routers.viralizai.rule=Host(`viralizai.rangeltech.net`)
       - traefik.http.routers.viralizai.entrypoints=websecure
       - traefik.http.routers.viralizai.tls.certresolver=letsencrypt
       - traefik.http.routers.viralizai.service=viralizai
+      # domínio do Fael (spec 47f): raiz serve o produto; www redireciona para a raiz
+      - traefik.http.routers.viralizai-fael.rule=Host(`faelrendaextra.online`)
+      - traefik.http.routers.viralizai-fael.entrypoints=websecure
+      - traefik.http.routers.viralizai-fael.tls.certresolver=letsencrypt
+      - traefik.http.routers.viralizai-fael.service=viralizai
+      - traefik.http.routers.viralizai-fael-www.rule=Host(`www.faelrendaextra.online`)
+      - traefik.http.routers.viralizai-fael-www.entrypoints=websecure
+      - traefik.http.routers.viralizai-fael-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.viralizai-fael-www.middlewares=viralizai-fael-www
+      - traefik.http.routers.viralizai-fael-www.service=viralizai
+      - traefik.http.middlewares.viralizai-fael-www.redirectregex.regex=^https://www\.faelrendaextra\.online/(.*)
+      - traefik.http.middlewares.viralizai-fael-www.redirectregex.replacement=https://faelrendaextra.online/$${1}
+      - traefik.http.middlewares.viralizai-fael-www.redirectregex.permanent=true
+      # endereço antigo do Fael: páginas redirecionam (301) mantendo o caminho; /api/ segue servindo (webhook e chamadas em andamento)
+      - traefik.http.routers.viralizai-fael-antigo.rule=Host(`viralizai.fael.rangeltech.net`) && !PathPrefix(`/api/`)
+      - traefik.http.routers.viralizai-fael-antigo.entrypoints=websecure
+      - traefik.http.routers.viralizai-fael-antigo.tls.certresolver=letsencrypt
+      - traefik.http.routers.viralizai-fael-antigo.middlewares=viralizai-fael-antigo
+      - traefik.http.routers.viralizai-fael-antigo.service=viralizai
+      - traefik.http.middlewares.viralizai-fael-antigo.redirectregex.regex=^https://viralizai\.fael\.rangeltech\.net/(.*)
+      - traefik.http.middlewares.viralizai-fael-antigo.redirectregex.replacement=https://faelrendaextra.online/$${1}
+      - traefik.http.middlewares.viralizai-fael-antigo.redirectregex.permanent=true
+      - traefik.http.routers.viralizai-fael-api.rule=Host(`viralizai.fael.rangeltech.net`) && PathPrefix(`/api/`)
+      - traefik.http.routers.viralizai-fael-api.entrypoints=websecure
+      - traefik.http.routers.viralizai-fael-api.tls.certresolver=letsencrypt
+      - traefik.http.routers.viralizai-fael-api.service=viralizai
 networks:
   public:
     external: true

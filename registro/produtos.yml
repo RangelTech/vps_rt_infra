@@ -12,7 +12,7 @@ contas_cakto:
 #         repositorio, hosts, cakto (conta), infisical (projeto/pasta), schema e bucket (alvo da migração, §8), banco (produto com banco próprio, lido pelo painel_leitura), kuma, qa (pasta do usuário de QA)
 produtos:
   - { id: viralizai, nome: "Viralizaí", tipo: produto, servico: viralizai, repositorio: RangelTech/viralizai,
-      hosts: [viralizai.rangeltech.net, viralizai.fael.rangeltech.net], cakto: [lucas, adriano],
+      hosts: [faelrendaextra.online, viralizai.rangeltech.net, viralizai.fael.rangeltech.net], cakto: [lucas, adriano],
       infisical: { projeto: rt-produtos, pasta: viralizai }, schema: viralizai, bucket: viralizai, kuma: viralizai, qa: rt-produtos/viralizai/qa }
   - { id: cortai, nome: "Cortaí", tipo: produto, servico: cortai, repositorio: RangelTech/cortai,
       hosts: [cortai.rangeltech.net], cakto: [lucas],
