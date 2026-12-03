@@ -27,9 +27,11 @@ services:
       # servidor exclusivo (spec 74): a imagem de cada versao (caixai-vX.Y.Z.tar.gz) e baixada daqui pelo servidor do
       # cliente, com a chave de instalacao dele; credenciais da Contabo e CAIXAI_EXCLUSIVO_* ficam no caixai.env
       CAIXAI_ARTEFATOS: /app/artefatos
+      CAIXAI_EXCLUSIVO_BACKUPS: /app/exclusivos   # backup diario das maquinas exclusivas (spec 80); entra no restic da VPS
     volumes:
       - /opt/platform/data/caixai/downloads:/app/downloads:ro
       - /opt/platform/data/artifacts:/app/artefatos:ro
+      - /opt/platform/data/caixai/exclusivos:/app/exclusivos
     mem_limit: 2g
     cpus: 2
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
