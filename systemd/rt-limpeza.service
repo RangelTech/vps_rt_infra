@@ -3,6 +3,6 @@ Description=Ciclo de vida de imagens e artefatos (so a versao atual; a anterior 
 
 [Service]
 Type=oneshot
-ExecStart=/opt/platform/scripts/limpeza.sh
+ExecStart=/bin/bash /opt/platform/scripts/limpeza.sh
 Nice=10
 IOSchedulingClass=idle
