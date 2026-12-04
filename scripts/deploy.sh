@@ -133,6 +133,9 @@ fi
 # 5) subir e 6) verificar
 up "$NEW_TAG"
 if wait_healthy; then
+  # versao que saiu do ar: o scripts/limpeza.sh a mantem por 24 h (rollback rapido) e depois apaga imagem e artefato
+  PREV_VER="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("version",""))' "$STATE/$SERVICE.last_deploy.json" 2>/dev/null || true)"
+  if [ -n "$PREV_TAG" ] && [ "$PREV_TAG" != "$NEW_TAG" ]; then echo "$PREV_TAG ${PREV_VER:-} $(date +%s)" > "$STATE/$SERVICE.previous"; fi
   echo "$NEW_TAG" > "$STATE/$SERVICE.current"
   printf '{"service":"%s","version":"%s","image":"%s","deployed_at":"%s"}\n' "$SERVICE" "$VERSION" "$NEW_TAG" "$(date -Is)" > "$STATE/$SERVICE.last_deploy.json"
   # mantem so as 2 imagens mais recentes do servico
