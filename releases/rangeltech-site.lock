@@ -1,0 +1,17 @@
+service=rangeltech-site
+stack=rangeltech-site
+compose_service=web
+image_only=
+layer=B
+repo=RangelTech/rangeltech_site
+version=v0.1.0
+commit=e717821
+artifact_url=https://github.com/RangelTech/rangeltech_site/releases/download/v0.1.0/image.tar.gz
+artifact_sha256=82b47b34809fd75d27c261c083d78c3feb3dcc5e4f198829049d6f1869ecb67d
+image_id=sha256:82f99effe472e64fbdc28a1352967c5ca1f2d2175d8f2946e801c65052618649
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=60
+env_required=
+previous_version=
+previous_image_id=
