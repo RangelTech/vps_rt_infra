@@ -1,0 +1,37 @@
+# Site institucional da Rangel Tech (software house) na raiz rangeltech.net e www: nginx estatico, imagem por release do repo rangeltech_site.
+# Camada B. Deploy: workflow deploy.yml (service=rangeltech-site).
+name: rangeltech-site
+services:
+  web:
+    image: ${RANGELTECH_SITE_IMAGE:?imagem definida pelo scripts/deploy.sh a partir de releases/rangeltech-site.lock}
+    container_name: rangeltech-site
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 64m
+    cpus: 0.25
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks: [public]
+    labels:
+      - rt.service=rangeltech-site
+      - rt.layer=B
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.services.rangeltech-site.loadbalancer.server.port=8080
+      - traefik.http.routers.rangeltech-site.rule=Host(`rangeltech.net`) || Host(`www.rangeltech.net`)
+      - traefik.http.routers.rangeltech-site.priority=20
+      - traefik.http.routers.rangeltech-site.entrypoints=websecure
+      - traefik.http.routers.rangeltech-site.tls.certresolver=letsencrypt
+      - traefik.http.routers.rangeltech-site.middlewares=security-headers@file
+      - traefik.http.routers.rangeltech-site.service=rangeltech-site
+networks:
+  public:
+    external: true

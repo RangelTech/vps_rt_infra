@@ -146,6 +146,14 @@
       "manifest_asset": "release-manifest.json"
     },
     {
+      "service": "rangeltech-site",
+      "repo": "RangelTech/rangeltech_site",
+      "stack": "rangeltech-site",
+      "compose_service": "web",
+      "layer": "B",
+      "manifest_asset": "release-manifest.json"
+    },
+    {
       "service": "ai-site",
       "repo": "RangelTech/ai_site",
       "stack": "ai-site",

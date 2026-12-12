@@ -36,7 +36,7 @@ services:
       - traefik.http.routers.site-portfolio.tls.certresolver=letsencrypt
       - traefik.http.routers.site-portfolio.middlewares=security-headers@file
       - traefik.http.routers.site-portfolio.service=portfolio-site
-      # raiz e www redirecionam para lucas. ate o site institucional assumir a raiz
+      # raiz e www: o stack rangeltech-site (priority 20) assumiu; este redirect (priority 10) so vale se ele cair
       - traefik.http.routers.site-portfolio-apex.rule=Host(`rangeltech.net`) || Host(`www.rangeltech.net`)
       - traefik.http.routers.site-portfolio-apex.priority=10
       - traefik.http.routers.site-portfolio-apex.entrypoints=websecure
