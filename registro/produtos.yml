@@ -72,6 +72,9 @@ produtos:
       hosts: [azul.rangeltech.net], cakto: [lucas],
       infisical: { projeto: rt-produtos, pasta: boateazul }, schema: boateazul, bucket: boateazul, kuma: boateazul, qa: rt-produtos/boateazul/qa }
 
+  - { id: cardiocuida, nome: "CardioCuida (Dra. Claudinelli)", tipo: produto, servico: cardiocuida, repositorio: RangelTech/cardiocuida,
+      hosts: [cardio.rangeltech.net], infisical: { projeto: rt-produtos, pasta: cardiocuida }, kuma: cardiocuida }
+
   # Plataforma e Segundo Cérebro (ficam fora do banco `produtos`, §8.4)
   - { id: caixai, nome: "Caixaí", tipo: produto, servico: caixai, repositorio: RangelTech/caixai,
       hosts: [caixai.rangeltech.net], cakto: [lucas], banco: caixai, schema: painel, kuma: caixai }
