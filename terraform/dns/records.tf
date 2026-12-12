@@ -37,6 +37,7 @@ locals {
     "volupia|A"        = { name = "volupia", type = "A", ttl = 300, value = var.vps_ip } # VolupIA (ex-Boate Azul, 25/11); azul. continua respondendo
     "astral|A"         = { name = "astral", type = "A", ttl = 300, value = var.vps_ip }  # endereço novo (16/11); o -ai continua respondendo
     "shape|A"          = { name = "shape", type = "A", ttl = 300, value = var.vps_ip }
+    "cardio|A"         = { name = "cardio", type = "A", ttl = 300, value = var.vps_ip } # CardioCuida, Dra. Claudinelli (spec 98)
     "casa|A"           = { name = "casa", type = "A", ttl = 300, value = var.vps_ip }
     "atende-whats|A"   = { name = "atende-whats", type = "A", ttl = 300, value = var.vps_ip }
     "atende-insta|A"   = { name = "atende-insta", type = "A", ttl = 300, value = var.vps_ip }

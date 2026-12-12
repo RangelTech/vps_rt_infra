@@ -1,0 +1,44 @@
+# CardioCuida: acompanhamento de pacientes da Dra. Claudinelli Aguilar (cardiologia, Goiânia). Site, área do paciente e painel da equipe. Sem IA.
+# Estado em /opt/platform/data/cardiocuida (PGlite + arquivos cifrados, dono uid 10001). Segredos em /opt/platform/secrets/cardiocuida.env
+# (gerado do Infisical rt-produtos/cardiocuida a cada deploy). Camada B. Deploy: deploy.yml (service=cardiocuida). Spec 98.
+name: cardiocuida
+services:
+  web:
+    image: ${CARDIOCUIDA_IMAGE:?imagem definida pelo scripts/deploy.sh a partir de releases/cardiocuida.lock}
+    container_name: cardiocuida
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    env_file:
+      - /opt/platform/secrets/cardiocuida.env
+    environment:
+      NODE_ENV: production
+      CARDIO_DADOS: /data
+      CARDIO_DEMO: "1"   # demonstração para a Dra. (dados fictícios); trocar para 0 quando entrar paciente real
+      PORT: "8787"
+    volumes:
+      - /opt/platform/data/cardiocuida:/data
+    mem_limit: 512m
+    cpus: 1
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/saude').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks: [public]
+    labels:
+      - rt.service=cardiocuida
+      - rt.layer=B
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.services.cardiocuida.loadbalancer.server.port=8787
+      - traefik.http.routers.cardiocuida.rule=Host(`cardio.rangeltech.net`)
+      - traefik.http.routers.cardiocuida.entrypoints=websecure
+      - traefik.http.routers.cardiocuida.tls.certresolver=letsencrypt
+      - traefik.http.routers.cardiocuida.service=cardiocuida
+networks:
+  public:
+    external: true

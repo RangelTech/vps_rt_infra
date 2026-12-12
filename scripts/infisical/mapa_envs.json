@@ -150,5 +150,9 @@
  "pitadorvip-evolution.env": [
   "rt-produtos",
   "pitadorvip-evolution"
+ ],
+ "cardiocuida.env": [
+  "rt-produtos",
+  "cardiocuida"
  ]
 }
