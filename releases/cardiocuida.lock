@@ -1,0 +1,17 @@
+service=cardiocuida
+stack=cardiocuida
+compose_service=web
+image_only=
+layer=B
+repo=RangelTech/cardiocuida
+version=v0.1.0
+commit=c6e07dd
+artifact_url=https://github.com/RangelTech/cardiocuida/releases/download/v0.1.0/image.tar.gz
+artifact_sha256=a1fd3022cba5de75c7a21f9ff4d84e9d56619af907b3e5667bea90dd06586fa4
+image_id=sha256:f395b37d98593c6f267631888c0f5f9c0d33300d0565233f2f149d385b1f2fd2
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=90
+env_required=CARDIO_CHAVE_ARQUIVOS
+previous_version=
+previous_image_id=
