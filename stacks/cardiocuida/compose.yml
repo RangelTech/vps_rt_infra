@@ -19,7 +19,7 @@ services:
       PORT: "8787"
     volumes:
       - /opt/platform/data/cardiocuida:/data
-    mem_limit: 512m
+    mem_limit: 1536m   # PGlite + geracao da demo chegam a ~1 GB no pico
     cpus: 1
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
     healthcheck:
