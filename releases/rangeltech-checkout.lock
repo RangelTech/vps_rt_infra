@@ -1,0 +1,17 @@
+service=rangeltech-checkout
+stack=rangeltech-site
+compose_service=api
+image_only=
+layer=B
+repo=RangelTech/rangeltech_site
+version=v0.3.0
+commit=636e6a2
+artifact_url=https://github.com/RangelTech/rangeltech_site/releases/download/v0.3.0/checkout.image.tar.gz
+artifact_sha256=aa2dfae56dbb17db29f45ff9bbee3fc8a1c7592ba132c5201854a6af52ee04b7
+image_id=sha256:40e078c280a018fbfa4cb2278c90ae81b9e4d4ed06c7e14544320944f76cf866
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=60
+env_required=CAKTO_CLIENT_ID,CAKTO_CLIENT_SECRET
+previous_version=
+previous_image_id=
