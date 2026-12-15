@@ -20,6 +20,8 @@ services:
       ASTRALAI_LLM_MODELO: hermes-produtos
       ASTRALAI_BASE_URL: https://astral.rangeltech.net
       ASTRALAI_LANCAMENTO_ATE: '2026-12-15'
+      ASTRALAI_WEBHOOK_BASE: http://astralai:8000   # IA no WhatsApp (spec 107): venda só com a flag ASTRALAI_GUIA_ZAP=1, depois que o Lucas conectar o chip em /admin/ia-zap
+      ASTRALAI_ZAP_RENOVAR: ghz8nkm                 # oferta avulsa de 30 dias (Cakto), também usada para renovar
     volumes:
       - /opt/platform/data/astralai:/data
     mem_limit: 512m

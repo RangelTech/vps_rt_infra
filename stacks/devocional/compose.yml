@@ -17,6 +17,8 @@ services:
       DEVOCIONAL_DADOS: /data
       DEVOCIONAL_BASE: /base
       DEVOCIONAL_BASE_URL: https://devocional.rangeltech.net
+      DEVOCIONAL_WEBHOOK_BASE: http://devocional:8000   # IA no WhatsApp (spec 107): venda só com a flag DEVOCIONAL_ZAP=1, depois que o Lucas conectar o chip em /admin/ia-zap
+      DEVOCIONAL_ZAP_RENOVAR: j96whio              # oferta avulsa de 30 dias (Cakto), também usada para renovar
     volumes:
       - /opt/platform/data/devocional/data:/data
       - /opt/platform/data/devocional/base:/base:ro
@@ -29,7 +31,7 @@ services:
       timeout: 5s
       retries: 5
       start_period: 15s
-    networks: [public]
+    networks: [public, internal]   # internal: gateway de canais e Hermes dos produtos (IA no WhatsApp)
     labels:
       - rt.service=devocional
       - rt.layer=B
@@ -42,4 +44,6 @@ services:
       - traefik.http.routers.devocional.service=devocional
 networks:
   public:
+    external: true
+  internal:
     external: true
