@@ -1,0 +1,17 @@
+service=devocional
+stack=devocional
+compose_service=web
+image_only=
+layer=B
+repo=RangelTech/devocional
+version=v0.1.0
+commit=0074f2d
+artifact_url=https://github.com/RangelTech/devocional/releases/download/v0.1.0/image.tar.gz
+artifact_sha256=12f09a512a55d54082d1fd33691f112b6202b47be4f14239583c5bd64629c92a
+image_id=sha256:9f16542411c11286e8fd9f3f2b36ee51ba71e2095e33ed922f8d76cb7b4ad637
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=60
+env_required=
+previous_version=
+previous_image_id=
