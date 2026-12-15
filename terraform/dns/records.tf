@@ -43,6 +43,9 @@ locals {
     "atende-insta|A"   = { name = "atende-insta", type = "A", ttl = 300, value = var.vps_ip }
     "atende-tiktok|A"  = { name = "atende-tiktok", type = "A", ttl = 300, value = var.vps_ip }
     "atende-face|A"    = { name = "atende-face", type = "A", ttl = 300, value = var.vps_ip }
+    "foto-pro|A"       = { name = "foto-pro", type = "A", ttl = 300, value = var.vps_ip }   # Foto Pro IA (Atende AI vendedor, spec 103)
+    "astral-zap|A"     = { name = "astral-zap", type = "A", ttl = 300, value = var.vps_ip } # Astral no Zap (spec 103)
+    "video-zap|A"      = { name = "video-zap", type = "A", ttl = 300, value = var.vps_ip }  # Vídeo no Zap (spec 103)
     "rendai|A"         = { name = "rendai", type = "A", ttl = 300, value = var.vps_ip }
     "caixai|A"         = { name = "caixai", type = "A", ttl = 300, value = var.vps_ip } # Caixai, ERP simples (spec 67)
     "caixai-painel|A"  = { name = "caixai-painel", type = "A", ttl = 300, value = var.vps_ip } # painel interno dos socios (spec 80)
