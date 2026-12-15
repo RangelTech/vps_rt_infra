@@ -59,6 +59,9 @@ produtos:
   - { id: astralai, nome: "Astral AI", tipo: produto, servico: astralai, repositorio: RangelTech/astralai,
       hosts: [astral.rangeltech.net, astral-ai.rangeltech.net], cakto: [lucas],
       infisical: { projeto: rt-produtos, pasta: astralai }, schema: astralai, bucket: astralai, kuma: astralai, qa: rt-produtos/astralai/qa }
+  - { id: devocional, nome: "Devocional 2027", tipo: produto, servico: devocional, repositorio: RangelTech/devocional,
+      hosts: [devocional.rangeltech.net], cakto: [lucas],
+      infisical: { projeto: rt-produtos, pasta: devocional }, schema: devocional, bucket: devocional, kuma: devocional, qa: rt-produtos/devocional/qa }
   - { id: shapeai, nome: "Shape AI", tipo: produto, servico: shapeai, repositorio: RangelTech/shapeai,
       hosts: [shape.rangeltech.net, shape-ai.rangeltech.net], cakto: [lucas],
       infisical: { projeto: rt-produtos, pasta: shapeai }, schema: shapeai, bucket: shapeai, kuma: shapeai, qa: rt-produtos/shapeai/qa }
