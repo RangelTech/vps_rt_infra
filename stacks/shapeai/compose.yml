@@ -23,6 +23,7 @@ services:
       SHAPEAI_LANCAMENTO_ATE: '2026-12-15'
       SHAPEAI_WEBHOOK_BASE: http://shapeai:8000   # IA no WhatsApp (spec 107): venda só com a flag SHAPEAI_COACH_ZAP=1, depois que o Lucas conectar o chip em /admin/ia-zap
       SHAPEAI_ZAP_RENOVAR: sfub9md                # oferta avulsa de 30 dias (Cakto), também usada para renovar
+      SHAPEAI_PIXEL: "29887415394225465"   # Pixel da Meta (BM Rangel Tech), nao e segredo
     volumes:
       - /opt/platform/data/shapeai:/data
     mem_limit: 512m

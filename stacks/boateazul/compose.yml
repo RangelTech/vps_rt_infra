@@ -22,6 +22,7 @@ services:
       BOATE_CANAIS_URL: http://rt-gateway:8100            # gateway de canais (spec 59); token em BOATE_CANAIS_TOKEN (Infisical)
       BOATE_WEBHOOK_BASE: http://boateazul:8000
       BOATE_ZAP_RENOVAR: bgzge3n                  # IA no WhatsApp (spec 107): oferta avulsa de 30 dias; venda só com VOLUPIA_CLUBE_ZAP=1
+      VOLUPIA_PIXEL: "1496149109156899"   # Pixel da Meta (BM Rangel Tech), nao e segredo
     volumes:
       - /opt/platform/data/boateazul:/data
     mem_limit: 512m
