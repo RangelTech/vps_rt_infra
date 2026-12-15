@@ -10,6 +10,9 @@ services:
     security_opt: ["no-new-privileges:true"]
     read_only: true
     tmpfs: [/tmp]
+    # Entregas de infoproduto (PDF pago): ficam só no servidor, fora do git (repo do site é público). Pasta com nome aleatório por produto.
+    volumes:
+      - /opt/platform/data/entregas:/usr/share/nginx/html/entregas:ro
     mem_limit: 64m
     cpus: 0.25
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
