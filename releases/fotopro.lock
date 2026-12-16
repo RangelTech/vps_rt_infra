@@ -1,0 +1,17 @@
+service=fotopro
+stack=fotopro
+compose_service=web
+image_only=
+layer=B
+repo=RangelTech/fotopro
+version=v0.1.1
+commit=c7fcb02
+artifact_url=https://github.com/RangelTech/fotopro/releases/download/v0.1.1/image.tar.gz
+artifact_sha256=41a5134d3b14f8eae20cc1dbf11be1f0b947d5d54b32cf5283ef5c4f40ea06af
+image_id=sha256:eef7b37c81f13372da41bbd06f4bd7d514840573ebe56f8ec59a212d15e6d830
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=60
+env_required=FOTOPRO_IMG_KEY,FOTOPRO_CANAIS_TOKEN,CAKTO_CLIENT_ID
+previous_version=
+previous_image_id=
