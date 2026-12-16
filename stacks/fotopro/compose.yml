@@ -1,0 +1,57 @@
+# Foto Pro (spec 108): book de fotos com IA pelo WhatsApp. Robô de menu + pedido livre, amostra grátis com marca d'água, Pix (Cakto)
+# na conversa, lotes de 10 e álbum em zip. Imagem: cx/gpt-image-2 pelo llm-access; sensual/+18 pela Runware (só pelo tema livre).
+# Estado (SQLite, fotos, álbuns) em /opt/platform/data/fotopro. Segredos em /opt/platform/secrets/fotopro.env (Infisical rt-produtos/fotopro).
+# Camada B. Deploy: deploy.yml (service=fotopro). O robô só responde com FOTOPRO_ZAP=1, depois que o Lucas conectar o chip em /admin/ia-zap.
+name: fotopro
+services:
+  web:
+    image: ${FOTOPRO_IMAGE:?imagem definida pelo scripts/deploy.sh a partir de releases/fotopro.lock}
+    container_name: fotopro
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    env_file:
+      - /opt/platform/secrets/fotopro.env
+    environment:
+      FOTOPRO_DADOS: /data
+      FOTOPRO_BASE_URL: https://fotopro.rangeltech.net
+      FOTOPRO_WEBHOOK_BASE: http://fotopro:8000
+      FOTOPRO_CANAIS_URL: http://rt-gateway:8100
+      FOTOPRO_IMG_BASE: https://qwen.rangeltech.net/v1   # llm-access (gpt-image-2 e visão), como o Caixaí
+      FOTOPRO_LLM_BASE: http://rt-hermes-produtos:8642/v1   # toda IA de texto dos produtos pelo Hermes (Lucas, 16/11)
+      FOTOPRO_LLM_MODELO: hermes-produtos
+      FOTOPRO_ZAP: "0"            # 1 = robô responde (só depois do chip conectado)
+      FOTOPRO_RUNWARE: "0"        # reserva do ChatGPT na Runware (gasto): 1 com ok do Lucas
+      FOTOPRO_SENSUAL: "1"        # ensaio sensual sem nudez, só pelo tema livre, entrega só por link (Runware ~US$ 0,016/foto)
+      FOTOPRO_ADULTO: "0"         # +18 com prova de vida: a Cakto proíbe nudez (política de conteúdo, item 8); precisa de outro meio de pagamento
+      FOTOPRO_TRABALHOS: "2"
+      FOTOPRO_PARALELO: "3"
+      HF_HUB_OFFLINE: "1"         # whisper da prova de vida já vem na imagem
+    volumes:
+      - /opt/platform/data/fotopro:/data
+    mem_limit: 1536m
+    cpus: 2
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks: [public, internal]   # internal: Hermes dos produtos e gateway de canais
+    labels:
+      - rt.service=fotopro
+      - rt.layer=B
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.services.fotopro.loadbalancer.server.port=8000
+      - traefik.http.routers.fotopro.rule=Host(`fotopro.rangeltech.net`)
+      - traefik.http.routers.fotopro.entrypoints=websecure
+      - traefik.http.routers.fotopro.tls.certresolver=letsencrypt
+      - traefik.http.routers.fotopro.service=fotopro
+networks:
+  public:
+    external: true
+  internal:
+    external: true

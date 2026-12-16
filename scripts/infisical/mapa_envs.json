@@ -162,5 +162,9 @@
  "rangeltech-checkout.env": [
   "rt-produtos",
   "rangeltech-checkout"
+ ],
+ "fotopro.env": [
+  "rt-produtos",
+  "fotopro"
  ]
 }
