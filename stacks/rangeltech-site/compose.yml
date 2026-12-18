@@ -36,7 +36,9 @@ services:
       - traefik.http.routers.rangeltech-site.middlewares=security-headers@file
       - traefik.http.routers.rangeltech-site.service=rangeltech-site
   # Checkout transparente da loja (/api/checkout/...): cria a cobrança na Cakto (Pix ou cartão tokenizado no navegador).
-  # Imagem do mesmo repo (pasta checkout_api), serviço rangeltech-checkout. Segredos: Infisical rt-produtos/rangeltech-checkout.
+  # Também serve o chat Raio-X (/api/raiox/...: IA pelo 9Router do Gesthor, agenda pela ponte do Google Agenda, leads no
+  # Postgres unificado, banco rt_site, por isso a rede dbnet). Imagem do mesmo repo (pasta checkout_api), serviço
+  # rangeltech-checkout. Segredos: Infisical rt-produtos/rangeltech-checkout.
   api:
     image: ${RANGELTECH_CHECKOUT_IMAGE:-invalid.local/nao-implantado:none}
     container_name: rangeltech-checkout
@@ -47,7 +49,7 @@ services:
     security_opt: ["no-new-privileges:true"]
     read_only: true
     tmpfs: [/tmp]
-    mem_limit: 160m
+    mem_limit: 256m
     cpus: 0.5
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
     healthcheck:
@@ -56,14 +58,14 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
-    networks: [public]
+    networks: [public, dbnet]
     labels:
       - rt.service=rangeltech-checkout
       - rt.layer=B
       - traefik.enable=true
       - traefik.docker.network=public
       - traefik.http.services.rangeltech-checkout.loadbalancer.server.port=8080
-      - traefik.http.routers.rangeltech-checkout.rule=(Host(`rangeltech.net`) || Host(`www.rangeltech.net`)) && PathPrefix(`/api/checkout`)
+      - traefik.http.routers.rangeltech-checkout.rule=(Host(`rangeltech.net`) || Host(`www.rangeltech.net`)) && (PathPrefix(`/api/checkout`) || PathPrefix(`/api/raiox`))
       - traefik.http.routers.rangeltech-checkout.priority=30
       - traefik.http.routers.rangeltech-checkout.entrypoints=websecure
       - traefik.http.routers.rangeltech-checkout.tls.certresolver=letsencrypt
@@ -71,4 +73,6 @@ services:
       - traefik.http.routers.rangeltech-checkout.service=rangeltech-checkout
 networks:
   public:
+    external: true
+  dbnet:
     external: true
