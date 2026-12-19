@@ -68,6 +68,7 @@ locals {
     "www|CNAME"        = { name = "www", type = "CNAME", ttl = 300, value = "rangeltech.net." }
     "chat|TXT"         = { name = "chat", type = "TXT", ttl = 300, value = "\"tiktok-developers-site-verification=9VCnh82QgEEOLPsmWXeQREModQPcfma0\"" }
     "fgistuufhib6|CNAME" = { name = "fgistuufhib6", type = "CNAME", ttl = 300, value = "gv-2qcn2q5e7gn3eh.dv.googlehosted.com." } # verificacao do dominio no Google Search Console (CNAME para nao tocar no TXT do e-mail)
+    "911bb59c2699bb98003d8b97a0ffb39e.gesthor|CNAME" = { name = "911bb59c2699bb98003d8b97a0ffb39e.gesthor", type = "CNAME", ttl = 300, value = "verify.bing.com." } # verificacao do gesthor.rangeltech.net no Bing Webmaster
     "ia|TXT"           = { name = "ia", type = "TXT", ttl = 300, value = "\"tiktok-developers-site-verification=IctaIyx7EzE65hXP66TM9xFIrXR7oDl9\"" }
   }
 }
