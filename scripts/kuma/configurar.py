@@ -60,7 +60,6 @@ def monitores_desejados():
         ('Plataformas', 'Qwen: llm-access', MonitorType.HTTP, 'https://qwen.rangeltech.net/health'),
         ('Plataformas', 'Qwen: API', MonitorType.HTTP, 'https://api.segundocerebro.pro/health'),
         ('Plataformas', 'LUAR', MonitorType.HTTP, 'https://luar.rangeltech.net/'),
-        ('Plataformas', 'Mentoria (site)', MonitorType.HTTP, 'https://ai.rangeltech.net/'),
         ('Infraestrutura', 'Infisical', MonitorType.HTTP, 'https://infisical.rangeltech.net/api/status'),
         ('Infraestrutura', 'MinIO (vivo)', MonitorType.HTTP, 'http://minio:9000/minio/health/live'),
         ('Infraestrutura', 'MinIO (pronto)', MonitorType.HTTP, 'http://minio:9000/minio/health/ready'),

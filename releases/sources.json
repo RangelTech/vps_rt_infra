@@ -162,14 +162,6 @@
       "manifest_asset": "release-manifest.checkout.json"
     },
     {
-      "service": "ai-site",
-      "repo": "RangelTech/ai_site",
-      "stack": "ai-site",
-      "compose_service": "web",
-      "layer": "B",
-      "manifest_asset": "release-manifest.json"
-    },
-    {
       "service": "ai-aluno",
       "repo": "RangelTech/ai_aluno",
       "stack": "aluno",
