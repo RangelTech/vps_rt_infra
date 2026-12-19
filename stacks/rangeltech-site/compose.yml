@@ -29,7 +29,7 @@ services:
       - traefik.enable=true
       - traefik.docker.network=public
       - traefik.http.services.rangeltech-site.loadbalancer.server.port=8080
-      - traefik.http.routers.rangeltech-site.rule=Host(`rangeltech.net`) || Host(`www.rangeltech.net`)
+      - traefik.http.routers.rangeltech-site.rule=Host(`rangeltech.net`) || Host(`www.rangeltech.net`) || Host(`avaliacoes.rangeltech.net`) || Host(`avaliacoes-gesthor.rangeltech.net`)
       - traefik.http.routers.rangeltech-site.priority=20
       - traefik.http.routers.rangeltech-site.entrypoints=websecure
       - traefik.http.routers.rangeltech-site.tls.certresolver=letsencrypt

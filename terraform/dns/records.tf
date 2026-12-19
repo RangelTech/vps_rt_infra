@@ -58,6 +58,8 @@ locals {
     "painel|A"         = { name = "painel", type = "A", ttl = 300, value = var.vps_ip } # painel unico (spec 57 6.5)
     "conector|A"       = { name = "conector", type = "A", ttl = 300, value = var.vps_ip }
     "lucas|A"          = { name = "lucas", type = "A", ttl = 300, value = var.vps_ip }
+    "avaliacoes|A"     = { name = "avaliacoes", type = "A", ttl = 300, value = var.vps_ip } # avaliacoes do Lucas/Rangel Tech (rangeltech-site, spec 111 §20)
+    "avaliacoes-gesthor|A" = { name = "avaliacoes-gesthor", type = "A", ttl = 300, value = var.vps_ip } # avaliacoes do Gesthor (rangeltech-site)
     "minio-admin|A"    = { name = "minio-admin", type = "A", ttl = 300, value = var.vps_ip }
     "rag|A"            = { name = "rag", type = "A", ttl = 300, value = var.vps_ip }
     "storage|A"        = { name = "storage", type = "A", ttl = 300, value = var.vps_ip }
