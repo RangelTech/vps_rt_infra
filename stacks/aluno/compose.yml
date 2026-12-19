@@ -20,6 +20,7 @@ services:
       MASTER_NAME: Lucas Rangel
       MASTER_PASSWORD_HASH: "$$2b$$12$$6kjxHdyX1fMJMLE8ZM0Ukel.nEc9hy7/BbOBJfaue9.CliCLkgLyK"
       PUBLIC_URL: https://user.rangeltech.net
+      SITE_URL: https://rangeltech.net/diagnostico   # quiz antigo (ai.rangeltech.net) saiu do ar em 18/12/2026
       TURN_URLS: "stun:turn.rangeltech.net:3478,turn:turn.rangeltech.net:3478?transport=udp,turn:turn.rangeltech.net:3478?transport=tcp"
     env_file: /opt/platform/secrets/ai-aluno-turn.env   # TURN_SECRET (gerado na VPS pelo workflow aluno-turn-secret; nada no Git)
     volumes:
