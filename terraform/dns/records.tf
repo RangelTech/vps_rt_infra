@@ -67,6 +67,7 @@ locals {
     "uptime|A"         = { name = "uptime", type = "A", ttl = 300, value = var.vps_ip }
     "www|CNAME"        = { name = "www", type = "CNAME", ttl = 300, value = "rangeltech.net." }
     "chat|TXT"         = { name = "chat", type = "TXT", ttl = 300, value = "\"tiktok-developers-site-verification=9VCnh82QgEEOLPsmWXeQREModQPcfma0\"" }
+    "fgistuufhib6|CNAME" = { name = "fgistuufhib6", type = "CNAME", ttl = 300, value = "gv-2qcn2q5e7gn3eh.dv.googlehosted.com." } # verificacao do dominio no Google Search Console (CNAME para nao tocar no TXT do e-mail)
     "ia|TXT"           = { name = "ia", type = "TXT", ttl = 300, value = "\"tiktok-developers-site-verification=IctaIyx7EzE65hXP66TM9xFIrXR7oDl9\"" }
   }
 }
