@@ -39,6 +39,8 @@ services:
   # Também serve o chat Raio-X (/api/raiox/...: IA pelo 9Router do Gesthor, agenda pela ponte do Google Agenda, leads no
   # Postgres unificado, banco rt_site, por isso a rede dbnet). Imagem do mesmo repo (pasta checkout_api), serviço
   # rangeltech-checkout. Segredos: Infisical rt-produtos/rangeltech-checkout.
+  # Painel do funil (/api/painel/..., spec 116): rede internal para falar com o rt-gateway (WhatsApp pelo rt-canais) e
+  # receber o webhook dele em http://rangeltech-checkout:8080/api/painel/zap/webhook.
   api:
     image: ${RANGELTECH_CHECKOUT_IMAGE:-invalid.local/nao-implantado:none}
     container_name: rangeltech-checkout
@@ -58,14 +60,14 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
-    networks: [public, dbnet]
+    networks: [public, dbnet, internal]
     labels:
       - rt.service=rangeltech-checkout
       - rt.layer=B
       - traefik.enable=true
       - traefik.docker.network=public
       - traefik.http.services.rangeltech-checkout.loadbalancer.server.port=8080
-      - traefik.http.routers.rangeltech-checkout.rule=(Host(`rangeltech.net`) || Host(`www.rangeltech.net`)) && (PathPrefix(`/api/checkout`) || PathPrefix(`/api/raiox`))
+      - traefik.http.routers.rangeltech-checkout.rule=(Host(`rangeltech.net`) || Host(`www.rangeltech.net`)) && (PathPrefix(`/api/checkout`) || PathPrefix(`/api/raiox`) || PathPrefix(`/api/painel`))
       - traefik.http.routers.rangeltech-checkout.priority=30
       - traefik.http.routers.rangeltech-checkout.entrypoints=websecure
       - traefik.http.routers.rangeltech-checkout.tls.certresolver=letsencrypt
@@ -75,4 +77,6 @@ networks:
   public:
     external: true
   dbnet:
+    external: true
+  internal:
     external: true
