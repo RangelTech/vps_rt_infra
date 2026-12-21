@@ -16,14 +16,18 @@ services:
       ACCESS_DB_PATH: /data/access.db
       PORT: "8000"
       SITE_ORIGINS: https://segundocerebro.pro,https://www.segundocerebro.pro,https://app.segundocerebro.pro,https://brain.rangeltech.net,https://remoto.rangeltech.net
+      # plano B da transcricao (Whisper small na CPU quando a GPU falha): o modelo ja vem na imagem, nada de ir a internet
+      HF_HUB_OFFLINE: "1"
+      ACCESS_WHISPER_THREADS: "2"
     volumes:
       - /opt/platform/data/llm-access:/data
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 512m
-    cpus: 1
+    # 21/12/2026: 512m nao cabia o Whisper do plano B (~600 MB): OOM a cada audio, 845 reinicios. A VPS tem ~29 GB livres.
+    mem_limit: 1536m
+    cpus: 2
     pids_limit: 128
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
     healthcheck:
