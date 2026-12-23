@@ -1,6 +1,6 @@
 # Visão ao vivo (visao.rangeltech.net): câmeras públicas do mundo com IA de visão computacional trocável por câmera.
 # Só transmissões abertas pelos próprios donos (YouTube, trânsito, turismo). CPU: YOLO11n + CLIP; a câmera só lê e
-# analisa enquanto alguém está olhando (VISAO_OCIOSO). Saída para o YouTube pelo WARP do Viralizaí (rede viralizai_interna).
+# analisa enquanto alguém está olhando (VISAO_OCIOSO). Vídeo em HLS (ffmpeg) com VISAO_ATRASO s de atraso. Saída para o YouTube pelo WARP do Viralizaí (rede viralizai_interna).
 # Vídeos já processados (leitura de placa) em /opt/platform/data/visao/demos (mp4 + json com titulo/texto).
 # Camada B. Deploy: deploy.yml (service=visao).
 name: visao
@@ -18,11 +18,13 @@ services:
       VISAO_INTERVALO: "1.0"
       VISAO_OCIOSO: "60"
       VISAO_DEMOS: /data/demos
-      OMP_NUM_THREADS: "4"
+      VISAO_ATRASO: "8"   # vídeo fluido: toca 8 s atrás do ao vivo (o YouTube entrega 5 s de uma vez)
+      VISAO_HLS: /tmp/visao_hls
+      OMP_NUM_THREADS: "3"
     volumes:
       - /opt/platform/data/visao:/data:ro
     mem_limit: 4g
-    cpus: 4   # com alguém olhando usa tudo; sem ninguém fica parado (VISAO_OCIOSO)
+    cpus: 6   # leitura + vídeo (ffmpeg) + IA das 6 câmeras com alguém olhando; sem ninguém fica parado (VISAO_OCIOSO)
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
