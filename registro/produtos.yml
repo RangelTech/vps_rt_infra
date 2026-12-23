@@ -9,7 +9,7 @@ contas_cakto:
   adriano: { segredos: "cakto/adriano", obs: "Segundo Cérebro e o Viralizaí vendido pela landing do Fael" }
 
 # Campos: id, nome, tipo (produto | variante | plataforma | em_preparo), servico (nome em releases/sources.json = container),
-#         repositorio, hosts, cakto (conta), infisical (projeto/pasta), schema e bucket (alvo da migração, §8), banco (produto com banco próprio, lido pelo painel_leitura), kuma, qa (pasta do usuário de QA)
+#         infra (repo que implanta quando NÃO é este, ex.: RangelTech/caixai_infra), repositorio, hosts, cakto (conta), infisical (projeto/pasta), schema e bucket (alvo da migração, §8), banco (produto com banco próprio, lido pelo painel_leitura), kuma, qa (pasta do usuário de QA)
 produtos:
   - { id: viralizai, nome: "Viralizaí", tipo: produto, servico: viralizai, repositorio: RangelTech/viralizai,
       hosts: [faelrendaextra.online, viralizai.rangeltech.net, viralizai.fael.rangeltech.net], cakto: [lucas, adriano],
@@ -81,8 +81,11 @@ produtos:
       hosts: [cardio.rangeltech.net], infisical: { projeto: rt-produtos, pasta: cardiocuida }, kuma: cardiocuida }
 
   # Plataforma e Segundo Cérebro (ficam fora do banco `produtos`, §8.4)
-  - { id: caixai, nome: "Caixaí", tipo: produto, servico: caixai, repositorio: RangelTech/caixai,
-      hosts: [caixai.rangeltech.net], cakto: [lucas], banco: caixai, schema: painel, kuma: caixai }
+  # Gesthor (ex-Caixaí): VM própria desde 04/12/2026 (spec 84); quem implanta é o RangelTech/caixai_infra, não este repo.
+  # Nomes internos seguem "caixai". caixai.rangeltech.net e caixai-painel ainda chegam aqui e a Traefik repassa para a VM
+  # (traefik-dynamic/caixai-vm.yml), por causa do retorno OAuth do Mercado Pago.
+  - { id: caixai, nome: "Gesthor (ex-Caixaí)", tipo: produto, servico: caixai, repositorio: RangelTech/caixai, infra: RangelTech/caixai_infra,
+      hosts: [gesthor.rangeltech.net, caixai.rangeltech.net, caixai-painel.rangeltech.net], cakto: [lucas], banco: caixai, schema: painel, kuma: caixai }
   - { id: segundo-cerebro, nome: "Segundo Cérebro", tipo: plataforma, servico: segundo-cerebro-remoto, repositorio: RangelTech/second-brain,
       hosts: [brain.rangeltech.net, segundocerebro.pro, app.segundocerebro.pro, remoto.rangeltech.net], cakto: [adriano],
       infisical: { projeto: segundo-cerebro, pasta: segundo-cerebro-remoto }, kuma: segundo-cerebro }

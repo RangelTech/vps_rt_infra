@@ -21,7 +21,8 @@ for x in reg['produtos']:
             'admin': f'https://{host}/admin' if host and x['tipo'] in ('produto', 'variante', 'em_teste') else None,
             'github': f'https://github.com/{repo}' if repo else None,
             'readme': f'https://github.com/{repo}#readme' if repo else None,
-            'deploy': 'https://github.com/RangelTech/vps_rt_infra/actions/workflows/deploy.yml' if x.get('servico') in fontes else None,
+            'deploy': (f"https://github.com/{x['infra']}/actions/workflows/deploy.yml" if x.get('infra') else
+                       'https://github.com/RangelTech/vps_rt_infra/actions/workflows/deploy.yml' if x.get('servico') in fontes else None),
             'release': f'https://github.com/{repo}/actions' if repo else None,
             'monitor': 'https://uptime.rangeltech.net/status/rangeltech',
         },

@@ -1,5 +1,5 @@
 """Valida registro/produtos.yml (spec 57, §10A.1). Sai com erro se algo estiver fora do padrão.
-Verifica: campos obrigatórios, ids e hosts únicos, `servico` existe em releases/sources.json (exceto em_preparo sem release),
+Verifica: campos obrigatórios, ids e hosts únicos, `servico` existe em releases/sources.json (exceto em_preparo sem release e produto com `infra` própria, ex.: Gesthor),
 variantes apontam para um produto base existente, contas Cakto conhecidas, nenhum valor de segredo no arquivo."""
 import json, os, re, sys
 import yaml
@@ -27,7 +27,7 @@ for p in reg['produtos']:
     for c in p.get('cakto', []):
         if c not in contas:
             erros.append(f"{p['id']}: conta Cakto desconhecida ({c})")
-    if p.get('tipo') in ('produto', 'variante', 'plataforma') and p['servico'] not in srcs:
+    if p.get('tipo') in ('produto', 'variante', 'plataforma') and not p.get('infra') and p['servico'] not in srcs:
         erros.append(f"{p['id']}: serviço '{p['servico']}' não está em releases/sources.json")
 txt = open(os.path.join(raiz, 'registro', 'produtos.yml'), encoding='utf-8').read()
 if re.search(r'(?i)(senha|password|secret|token)\s*:\s*\S{12,}', txt):

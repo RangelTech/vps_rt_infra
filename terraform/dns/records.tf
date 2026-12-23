@@ -47,8 +47,8 @@ locals {
     "astral-zap|A"     = { name = "astral-zap", type = "A", ttl = 300, value = var.vps_ip } # Astral no Zap (spec 103)
     "video-zap|A"      = { name = "video-zap", type = "A", ttl = 300, value = var.vps_ip }  # Vídeo no Zap (spec 103)
     "rendai|A"         = { name = "rendai", type = "A", ttl = 300, value = var.vps_ip }
-    "caixai|A"         = { name = "caixai", type = "A", ttl = 300, value = var.vps_ip } # Caixai, ERP simples (spec 67)
-    "caixai-painel|A"  = { name = "caixai-painel", type = "A", ttl = 300, value = var.vps_ip } # painel interno dos socios (spec 80)
+    "caixai|A"         = { name = "caixai", type = "A", ttl = 300, value = var.vps_ip } # Gesthor (ex-Caixai): chega aqui e a Traefik repassa para a VM propria (caixai-vm.yml, spec 84)
+    "caixai-painel|A"  = { name = "caixai-painel", type = "A", ttl = 300, value = var.vps_ip } # painel dos socios do Gesthor: repassado para a VM propria (spec 84)
     "perfilai|A"       = { name = "perfilai", type = "A", ttl = 300, value = var.vps_ip }
     "insta-ai|A"       = { name = "insta-ai", type = "A", ttl = 300, value = var.vps_ip }
     "face-ai|A"        = { name = "face-ai", type = "A", ttl = 300, value = var.vps_ip }
