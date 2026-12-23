@@ -1,0 +1,47 @@
+# Visão ao vivo (visao.rangeltech.net): câmeras públicas do mundo com IA de visão computacional trocável por câmera.
+# Só transmissões abertas pelos próprios donos (YouTube, trânsito, turismo). CPU: YOLO11n + CLIP; a câmera só lê e
+# analisa enquanto alguém está olhando (VISAO_OCIOSO). Saída para o YouTube pelo WARP do Viralizaí (rede viralizai_interna).
+# Vídeos já processados (leitura de placa) em /opt/platform/data/visao/demos (mp4 + json com titulo/texto).
+# Camada B. Deploy: deploy.yml (service=visao).
+name: visao
+services:
+  web:
+    image: ${VISAO_IMAGE:?imagem definida pelo scripts/deploy.sh a partir de releases/visao.lock}
+    container_name: visao
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    environment:
+      VISAO_PROXY: http://viralizai-warp:1080
+      VISAO_CAMS: shibuya,goiania,bc,ponte,lax,nyc
+      VISAO_INTERVALO: "1.0"
+      VISAO_OCIOSO: "60"
+      VISAO_DEMOS: /data/demos
+    volumes:
+      - /opt/platform/data/visao:/data:ro
+    mem_limit: 3g
+    cpus: 3
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks: [public, viralizai_interna]
+    labels:
+      - rt.service=visao
+      - rt.layer=B
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.services.visao.loadbalancer.server.port=8000
+      - traefik.http.routers.visao.rule=Host(`visao.rangeltech.net`)
+      - traefik.http.routers.visao.entrypoints=websecure
+      - traefik.http.routers.visao.tls.certresolver=letsencrypt
+      - traefik.http.routers.visao.service=visao
+networks:
+  public:
+    external: true
+  viralizai_interna:
+    external: true

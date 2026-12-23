@@ -43,6 +43,7 @@ locals {
     "atende-tiktok|A"  = { name = "atende-tiktok", type = "A", ttl = 300, value = var.vps_ip }
     "atende-face|A"    = { name = "atende-face", type = "A", ttl = 300, value = var.vps_ip }
     "foto-pro|A"       = { name = "foto-pro", type = "A", ttl = 300, value = var.vps_ip }   # Foto Pro IA (Atende AI vendedor, spec 103)
+    "visao|A"          = { name = "visao", type = "A", ttl = 300, value = var.vps_ip }      # Visão ao vivo: câmeras públicas com IA (spec 118)
     "astral-zap|A"     = { name = "astral-zap", type = "A", ttl = 300, value = var.vps_ip } # Astral no Zap (spec 103)
     "video-zap|A"      = { name = "video-zap", type = "A", ttl = 300, value = var.vps_ip }  # Vídeo no Zap (spec 103)
     "rendai|A"         = { name = "rendai", type = "A", ttl = 300, value = var.vps_ip }
