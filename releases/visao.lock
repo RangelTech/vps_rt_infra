@@ -1,0 +1,17 @@
+service=visao
+stack=visao
+compose_service=web
+image_only=
+layer=B
+repo=RangelTech/visao-ao-vivo
+version=v0.1.0
+commit=fdf2df5
+artifact_url=https://github.com/RangelTech/visao-ao-vivo/releases/download/v0.1.0/image.tar.gz
+artifact_sha256=db39313bc25200849919dc91ecb4511f75ed159d8aa31238f31c370a2059fe14
+image_id=sha256:6cf5eef3f334a923d96be3e776c03b316e3163333537f5796cf3d983566ba861
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=90
+env_required=
+previous_version=
+previous_image_id=
