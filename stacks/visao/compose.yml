@@ -20,6 +20,7 @@ services:
       VISAO_DEMOS: /data/demos
       VISAO_ATRASO: "8"   # vídeo fluido: toca 8 s atrás do ao vivo (o YouTube entrega 5 s de uma vez)
       VISAO_HLS: /tmp/visao_hls
+      VISAO_YT_COOKIES: /data/yt_cookies.txt   # sessão do YouTube renovada todo dia (new_ragente/ops/renovar_yt_cookies.py)
       OMP_NUM_THREADS: "3"
     volumes:
       - /opt/platform/data/visao:/data:ro
