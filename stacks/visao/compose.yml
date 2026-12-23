@@ -18,10 +18,11 @@ services:
       VISAO_INTERVALO: "1.0"
       VISAO_OCIOSO: "60"
       VISAO_DEMOS: /data/demos
+      OMP_NUM_THREADS: "4"
     volumes:
       - /opt/platform/data/visao:/data:ro
     mem_limit: 4g
-    cpus: 6
+    cpus: 4   # com alguém olhando usa tudo; sem ninguém fica parado (VISAO_OCIOSO)
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
