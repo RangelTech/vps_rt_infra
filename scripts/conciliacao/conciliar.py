@@ -98,6 +98,35 @@ def liberacoes_produtos(base='/opt/platform/data') -> dict:
     return out
 
 
+def liberacoes_postgres(conteiner='viralizai') -> dict:
+    """Produtos que já moram no Postgres unificado (banco `produtos`, um schema por produto: hoje o Viralizaí). O endereço
+    sai do próprio contêiner do produto (PRODUTOS_DATABASE_URL); a leitura é só SELECT."""
+    env = subprocess.run(['docker', 'inspect', conteiner, '-f', '{{range .Config.Env}}{{println .}}{{end}}'],
+                         capture_output=True, text=True, timeout=30).stdout
+    url = next((l.split('=', 1)[1] for l in env.splitlines() if l.startswith('PRODUTOS_DATABASE_URL=')), '')
+    if not url:
+        return {}
+    def psql(sql):
+        r = subprocess.run(['docker', 'exec', '-i', 'postgres', 'psql', url, '-At', '-F', '|', '-c', sql],
+                           capture_output=True, text=True, encoding='utf-8', timeout=60)
+        return [l.split('|') for l in r.stdout.splitlines() if l]
+    out, agora = {}, time.time()
+    esquemas = {}
+    for sch, tab in psql("select table_schema, table_name from information_schema.tables "
+                         "where table_name in ('usuarios','eventos_cakto','assinaturas')"):
+        esquemas.setdefault(sch, set()).add(tab)
+    for sch, tabs in esquemas.items():
+        if 'usuarios' not in tabs or not re.fullmatch(r'[a-z0-9_]+', sch):
+            continue
+        ev = {r[0].split(':')[0] for r in psql(f'select id from {sch}.eventos_cakto')} if 'eventos_cakto' in tabs else set()
+        ativos = {}
+        for email, pedido, ate in psql(f'select lower(email), coalesce(pedido, \'\'), coalesce(ativo_ate, 0) from {sch}.usuarios'):
+            if float(ate or 0) > agora:
+                ativos[email] = pedido or None
+        out[sch] = {'eventos': ev, 'ativos': ativos}
+    return out
+
+
 def liberacoes_cerebro() -> dict:
     sql = ("select a.email, s.external_id, s.status from access.subscriptions s join access.accounts a on a.id=s.account_id "
            "where s.provider='cakto'")
@@ -117,6 +146,10 @@ def liberacoes_cerebro() -> dict:
 def conciliar(pedidos_por_conta: dict, liberado: dict) -> list:
     """pedidos_por_conta: {conta: [pedido Cakto]}; liberado: {produto: {'eventos', 'ativos'}}. Devolve divergências."""
     div, pagos_por_email = [], {}
+    # status de cada assinatura na Cakto: pedido pago de uma assinatura que a própria Cakto já cancelou/encerrou é de um
+    # período que passou (o cliente não renovou), não "pagou e não liberou"
+    assin = {str(p.get('id')): str(p.get('status') or '').lower() for ps in pedidos_por_conta.values() for p in ps
+             if p.get('_tipo') == 'assinatura'}
     for conta, pedidos in pedidos_por_conta.items():
         for p in pedidos:
             if p.get('_tipo') == 'assinatura':
@@ -128,6 +161,12 @@ def conciliar(pedidos_por_conta: dict, liberado: dict) -> list:
             pid = str(p.get('id') or p.get('refId') or '')
             email = ((p.get('customer') or {}).get('email') or '').lower()
             st = str(p.get('status') or '').lower()
+            if email.endswith('@rangeltech.net'):
+                continue                                  # compra de teste nossa (funil, QA): não é cliente
+            sub = p.get('subscription')
+            sub = str(sub.get('id') if isinstance(sub, dict) else sub or '')
+            if sub and assin.get(sub) in ('canceled', 'cancelled', 'expired', 'inactive', 'ended'):
+                continue                                  # assinatura encerrada na Cakto: o produto bloquear é o certo
             if prod is None:
                 if conta == 'adriano':
                     continue                              # a conta do Adriano vende outros produtos dele: so o Cerebro e o Viralizai sao nossos
@@ -156,7 +195,7 @@ def conciliar(pedidos_por_conta: dict, liberado: dict) -> list:
     for prod, lib in liberado.items():
         for email, ped in lib['ativos'].items():
             # cortesia/teste (sem pedido) nao e divergencia; pedido que a Cakto nao conhece em nenhuma das contas, e
-            if ped and str(ped) not in todos_ids and not str(ped).startswith('qa-'):   # 'qa-...': compra simulada dos testes de QA
+            if ped and str(ped) not in todos_ids and not str(ped).startswith(('qa-', 'sim-')):   # compra simulada (QA, VM de teste do Juca)
                 div.append({'tipo': 'liberado sem pagamento na Cakto', 'produto': prod, 'email': email, 'pedido': ped})
     return div
 
@@ -188,6 +227,7 @@ def main() -> int:
         pedidos[conta] = cakto_listar(cred, 'orders') + [dict(s, _tipo='assinatura') for s in cakto_listar(cred, 'subscriptions')]
         json.dump(pedidos[conta], open(cache, 'w', encoding='utf-8'))
     liberado = liberacoes_produtos()
+    liberado.update(liberacoes_postgres())             # quem migrou para o Postgres: o SQLite antigo ficou parado
     liberado['segundo-cerebro'] = liberacoes_cerebro()
     divs = conciliar(pedidos, liberado)
     rel = {'quando': time.strftime('%Y-%m-%d %H:%M:%S'), 'pedidos': {c: len(v) for c, v in pedidos.items()},

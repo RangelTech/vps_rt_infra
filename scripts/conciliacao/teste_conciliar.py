@@ -32,4 +32,13 @@ tipos = sorted(x['tipo'] for x in d)
 esperado = sorted(['pagou e não liberou', 'reembolso/cancelamento e continua ativo', 'pedido sem produto cadastrado', 'liberado sem pagamento na Cakto'])
 assert tipos == esperado, tipos
 assert not conciliar({'lucas': [], 'adriano': []}, {'cortai': {'eventos': set(), 'ativos': {'cortesia@x.com': None}}}), 'cortesia (sem pedido) nao e divergencia'
+# assinatura que a Cakto já cancelou: o pedido pago do 1º mês não é "pagou e não liberou"; compra de teste nossa é ignorada
+d2 = conciliar({'adriano': [
+    {'id': 'o1', 'status': 'paid', 'subscription': 's1', 'product': {'name': 'Segundo Cérebro Lite'}, 'customer': {'email': 'c@x.com'}},
+    {'_tipo': 'assinatura', 'id': 's1', 'status': 'canceled'},
+    {'id': 'o2', 'status': 'paid', 'subscription': 's2', 'product': {'name': 'Segundo Cérebro Lite'}, 'customer': {'email': 'd@x.com'}},
+    {'_tipo': 'assinatura', 'id': 's2', 'status': 'active'}],
+    'lucas': [{'id': 'o3', 'status': 'paid', 'product': {'name': 'Kit Criador'}, 'customer': {'email': 'teste.funil@rangeltech.net'}}]},
+    {'segundo-cerebro': {'eventos': set(), 'ativos': {}}})
+assert [(x['tipo'], x['pedido']) for x in d2] == [('pagou e não liberou', 'o2')], d2
 print('teste_conciliar: OK (4 tipos de divergência achados; cortesia e pedido certo ignorados)')
