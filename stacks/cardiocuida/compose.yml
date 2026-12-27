@@ -15,7 +15,7 @@ services:
     environment:
       NODE_ENV: production
       CARDIO_DADOS: /data
-      CARDIO_DEMO: "1"   # demonstração para a Dra. (dados fictícios); trocar para 0 quando entrar paciente real
+      CARDIO_DEMO: "0"   # produção com pacientes reais (27/12/2026); acessos iniciais por equipe-inicial.json na pasta de dados
       PORT: "8787"
     volumes:
       - /opt/platform/data/cardiocuida:/data
