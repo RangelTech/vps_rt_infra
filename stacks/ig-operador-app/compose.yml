@@ -43,8 +43,9 @@ services:
       ig_operador_egress: {}
       internal: {}
     shm_size: 512m
-    mem_limit: 1536m
-    cpus: 1.0
+    # 3 GB / 2 CPUs: Chromium da carta + transcricao de audio/video da DM (faster-whisper small, int8, 2 threads)
+    mem_limit: 3072m
+    cpus: 2.0
     healthcheck:
       test: ["CMD", "python", "-c", "import socket;socket.create_connection(('127.0.0.1',8770),3)"]
       interval: 30s
