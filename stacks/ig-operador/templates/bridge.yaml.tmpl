@@ -1,0 +1,71 @@
+# mautrix-instagram v26.12 do ig-operador. Config minima; o resto herda o padrao da versao.
+# AGPL-3.0: imagem sem modificacao.
+network:
+  displayname_template: '{{or .DisplayName .Username "Unknown user"}}'
+  proxy_media: true
+  proxy_other: true
+  min_full_reconnect_interval_seconds: 3600
+bridge:
+  command_prefix: '!ig'
+  personal_filtering_spaces: false
+  private_chat_portal_meta: true
+  bridge_notices: false
+  kick_matrix_users: true
+  permissions:
+    "${IG_MATRIX_SERVER_NAME}": user
+    "${IG_OPERADOR_MXID}": admin
+  relay:
+    enabled: false
+database:
+  type: sqlite3-fk-wal
+  uri: file:/data/mautrix-instagram.db?_txlock=immediate
+homeserver:
+  address: http://ig-matrix:8008
+  domain: ${IG_MATRIX_SERVER_NAME}
+  software: standard
+  async_media: false
+appservice:
+  address: http://ig-bridge:29330
+  hostname: 0.0.0.0
+  port: 29330
+  id: instagram
+  bot:
+    username: instagrambot
+    displayname: Instagram
+  ephemeral_events: true
+  as_token: ${IG_BRIDGE_AS_TOKEN}
+  hs_token: ${IG_BRIDGE_HS_TOKEN}
+  username_template: instagram_{{.}}
+matrix:
+  message_status_events: true
+  delivery_receipts: true
+  message_error_notices: true
+  federate_rooms: false
+analytics:
+  token: ""
+provisioning:
+  shared_secret: ${IG_BRIDGE_PROVISIONING_SECRET}
+  allow_matrix_auth: true
+  debug_endpoints: false
+direct_media:
+  enabled: false
+public_media:
+  enabled: false
+backfill:
+  enabled: true
+  max_initial_messages: 50
+  max_catchup_messages: 500
+proxy:
+  url: '${IG_SP_PROXY_URL}'
+double_puppet:
+  servers: {}
+  allow_discovery: false
+encryption:
+  allow: false
+  default: false
+  require: false
+logging:
+  min_level: info
+  writers:
+    - type: stdout
+      format: json

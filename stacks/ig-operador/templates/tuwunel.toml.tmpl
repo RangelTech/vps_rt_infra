@@ -1,0 +1,22 @@
+# tuwunel do ig-operador: um usuario (o operador), uma ponte, sem federacao, sem cadastro aberto.
+[global]
+server_name = "${IG_MATRIX_SERVER_NAME}"
+database_path = "/var/lib/tuwunel"
+appservice_dir = "/etc/tuwunel/appservices"
+url_preview_domain_contains_allowlist = []
+
+[global.http.listen]
+address = ["0.0.0.0"]
+port = 8008
+
+[global.registration]
+# Cadastro so com token (o render-configs cria o usuario do operador uma vez).
+enable = true
+token = "${IG_MATRIX_REGISTRATION_TOKEN}"
+grant_admin_to_first_user = true
+
+[global.federation]
+enable = false
+
+[global.rooms.policy_server]
+enable = false

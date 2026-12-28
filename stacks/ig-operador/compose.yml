@@ -1,0 +1,77 @@
+# Stack ig-operador (spec 120 Parte G/H): o Instagram do @lucasranngels operado pelo harness.
+# Fase 1: Matrix proprio e leve (tuwunel) + ponte mautrix-instagram (DMs). O harness e o relogio entram depois.
+# So deste projeto: sem Chatwoot, sem rt-gateway, sem LUAR. Sem portas publicadas, sem Traefik.
+# Toda saida para a internet passa pelo proxy SP (config da ponte + firewall RT-PROXY-SP na rede ig_operador_egress).
+# Imagens em versions.env (tag + digest). Segredos em /opt/platform/secrets/ig-operador.env (0600).
+# Uso na VPS: scripts/prepare-host.sh -> scripts/render-configs.sh -> apply-stack.sh ig-operador
+name: ig-operador
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging: *logging
+
+services:
+  ig-matrix:
+    <<: *hardening
+    image: ${TUWUNEL_IMAGE:?versions.env}
+    container_name: ig-matrix
+    user: "1500:1500"
+    environment:
+      TUWUNEL_CONFIG: /etc/tuwunel/tuwunel.toml
+    volumes:
+      - ${IG_DATA:-/opt/platform/data/ig-operador}/matrix:/var/lib/tuwunel
+      - ${IG_DATA:-/opt/platform/data/ig-operador}/rendered/tuwunel.toml:/etc/tuwunel/tuwunel.toml:ro
+      - ${IG_DATA:-/opt/platform/data/ig-operador}/rendered/appservices:/etc/tuwunel/appservices:ro
+    networks:
+      ig_operador_net:
+        aliases: [ig-matrix]
+    stop_grace_period: 120s
+    mem_limit: ${TUWUNEL_MEM_LIMIT:-512m}
+    healthcheck:
+      test: ["CMD", "tuwunel", "--health-check"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    labels: [rt.service=ig-matrix, rt.layer=B, traefik.enable=false]
+
+  ig-bridge:
+    <<: *hardening
+    image: ${MAUTRIX_INSTAGRAM_IMAGE:?versions.env}
+    container_name: ig-bridge
+    # O /docker-run.sh da imagem faz chown + su-exec (exige root). Com cap_drop ALL roda o binario direto, como 1337.
+    user: "1337:1337"
+    working_dir: /data
+    command: ["/usr/bin/mautrix-meta", "-c", "/data/config.yaml", "-r", "/data/registration.yaml", "--no-update"]
+    depends_on:
+      ig-matrix: { condition: service_healthy }
+    volumes:
+      - ${IG_DATA:-/opt/platform/data/ig-operador}/bridge:/data
+      - ${IG_DATA:-/opt/platform/data/ig-operador}/rendered/bridge.yaml:/data/config.yaml:ro
+      - ${IG_DATA:-/opt/platform/data/ig-operador}/rendered/appservices/instagram.yaml:/data/registration.yaml:ro
+    networks:
+      ig_operador_net:
+        aliases: [ig-bridge]
+      ig_operador_egress: {}
+    mem_limit: ${BRIDGE_MEM_LIMIT:-512m}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:29330/_matrix/mau/live || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+    labels: [rt.service=ig-bridge, rt.layer=B, traefik.enable=false]
+
+networks:
+  # Interna: homeserver, ponte e (depois) harness. Sem saida.
+  ig_operador_net:
+    name: ig_operador_net
+    internal: true
+  # Saida real, forcada para o proxy SP pelo firewall (entra em PROXY_SP_REDES).
+  ig_operador_egress:
+    name: ig_operador_egress
