@@ -10,6 +10,8 @@ ENV=/opt/platform/secrets/ig-operador.env
 install -d -m 0750 "$DATA"
 install -d -m 0700 -o 1500 -g 1500 "$DATA/matrix"
 install -d -m 0700 -o 1337 -g 1337 "$DATA/bridge"
+install -d -m 0700 -o 10001 -g 10001 "$DATA/instagrapi"   # sessao do instagrapi (ig-relogio roda como 10001)
+[ -f "$DATA/instagrapi/settings.json" ] && chown 10001:10001 "$DATA/instagrapi/settings.json" && chmod 0600 "$DATA/instagrapi/settings.json"
 touch "$ENV"; chmod 0600 "$ENV"
 tem() { grep -q "^$1=" "$ENV"; }
 poe() { tem "$1" || { printf '%s=%s\n' "$1" "$2" >> "$ENV"; echo "criado: $1"; }; }
@@ -20,6 +22,7 @@ poe IG_BRIDGE_AS_TOKEN "$(openssl rand -hex 32)"
 poe IG_BRIDGE_HS_TOKEN "$(openssl rand -hex 32)"
 poe IG_BRIDGE_PROVISIONING_SECRET "$(openssl rand -hex 32)"
 poe IG_OPERADOR_SENHA "$(openssl rand -hex 24)"
+poe IG_MCP_TOKEN "$(openssl rand -hex 32)"   # harness -> ferramentas do relogio
 if ! tem IG_SP_PROXY_URL; then
   url="$(grep -E '^SP_PROXY_URL=' /opt/platform/secrets/rt-canais.env | cut -d= -f2-)"
   [ -n "$url" ] || { echo "SP_PROXY_URL ausente em rt-canais.env" >&2; exit 1; }

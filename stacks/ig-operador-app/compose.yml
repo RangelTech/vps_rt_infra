@@ -1,0 +1,116 @@
+# Stack ig-operador-app (spec 120 Parte H): o operador do Instagram do @lucasranngels.
+# Uma imagem (RangelTech/ig-operador), tres servicos. Implanta SO pelo deploy.yml (service=ig-operador), com lock.
+# A pilha ig-operador (Matrix + ponte) e separada e cria as redes ig_operador_net / ig_operador_egress usadas aqui.
+#   ig-relogio : ferramentas MCP (:8770) + lacos (DM, comentarios, regua, despacho, vigia, resumo). Saida SO pelo proxy SP.
+#   ig-harness : Claude Code por tarefa (9Router do Gesthor) e o e-mail para o Lucas. Saida normal (ig_operador_saida).
+#   ig-web     : rangeltech.net/r/<token> (pre-raio-X), capa e PDF.
+# Segredos: /opt/platform/secrets/ig-operador.env (0600). Imagem: IG_OPERADOR_IMAGE no .release.env.
+name: ig-operador-app
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+x-base: &base
+  image: ${IG_OPERADOR_IMAGE:?deploy.sh grava no .release.env}
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging: *logging
+  env_file: [/opt/platform/secrets/ig-operador.env]
+
+services:
+  ig-migrar:
+    <<: *base
+    container_name: ig-migrar
+    restart: "no"
+    profiles: ["oneshot"]
+    command: ["python", "scripts/migrar.py"]
+    networks: [internal]
+
+  ig-relogio:
+    <<: *base
+    container_name: ig-relogio
+    command: ["python", "-m", "ig_operador.relogio"]
+    environment:
+      IG_AVISOS_URL: http://ig-harness:8771/aviso
+      IG_INSTA_SESSAO: /data/instagrapi/settings.json
+    volumes:
+      - ${IG_DATA:-/opt/platform/data/ig-operador}/instagrapi:/data/instagrapi
+    tmpfs: [/tmp]
+    networks:
+      ig_operador_net:
+        aliases: [ig-relogio]
+      ig_operador_egress: {}
+      internal: {}
+    shm_size: 512m
+    mem_limit: 1536m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('127.0.0.1',8770),3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+      start_period: 40s
+    labels: [rt.service=ig-relogio, rt.layer=B, traefik.enable=false]
+
+  ig-harness:
+    <<: *base
+    container_name: ig-harness
+    command: ["python", "-m", "ig_operador.harness"]
+    environment:
+      IG_MCP_URL: http://ig-relogio:8770/mcp
+    tmpfs: [/tmp]
+    networks:
+      ig_operador_net:
+        aliases: [ig-harness]
+      ig_operador_saida: {}
+    mem_limit: 2560m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8771/saude',timeout=4)"]
+      interval: 30s
+      timeout: 6s
+      retries: 4
+      start_period: 20s
+    labels: [rt.service=ig-harness, rt.layer=B, traefik.enable=false]
+
+  ig-web:
+    <<: *base
+    container_name: ig-web
+    command: ["python", "-m", "ig_operador.web"]
+    read_only: true
+    tmpfs: [/tmp]
+    networks: [public, internal]
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8772/saude',timeout=4)"]
+      interval: 20s
+      timeout: 6s
+      retries: 4
+      start_period: 15s
+    labels:
+      - rt.service=ig-web
+      - rt.layer=B
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.services.ig-web.loadbalancer.server.port=8772
+      - traefik.http.routers.ig-web.rule=(Host(`rangeltech.net`) || Host(`www.rangeltech.net`)) && PathPrefix(`/r/`)
+      - traefik.http.routers.ig-web.priority=40
+      - traefik.http.routers.ig-web.entrypoints=websecure
+      - traefik.http.routers.ig-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.ig-web.middlewares=security-headers@file
+      - traefik.http.routers.ig-web.service=ig-web
+
+networks:
+  ig_operador_net:
+    external: true
+  ig_operador_egress:
+    external: true
+  internal:
+    external: true
+  public:
+    external: true
+  # Saida normal do harness (9Router do Gesthor e SMTP). Fora do PROXY_SP_REDES de proposito: nao fala com rede social.
+  ig_operador_saida:
+    name: ig_operador_saida

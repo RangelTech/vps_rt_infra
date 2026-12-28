@@ -403,6 +403,14 @@
       "compose_service": "web",
       "layer": "B",
       "manifest_asset": "release-manifest.json"
+    },
+    {
+      "service": "ig-operador",
+      "repo": "RangelTech/ig-operador",
+      "stack": "ig-operador-app",
+      "compose_service": "ig-relogio,ig-harness,ig-web",
+      "layer": "B",
+      "manifest_asset": "release-manifest.json"
     }
   ]
 }
