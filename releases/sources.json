@@ -411,6 +411,14 @@
       "compose_service": "ig-relogio,ig-harness,ig-web",
       "layer": "B",
       "manifest_asset": "release-manifest.json"
+    },
+    {
+      "service": "lab",
+      "repo": "RangelTech/lab",
+      "stack": "lab",
+      "compose_service": "web",
+      "layer": "B",
+      "manifest_asset": "release-manifest.json"
     }
   ]
 }
