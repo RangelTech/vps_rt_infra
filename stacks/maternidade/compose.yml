@@ -1,0 +1,50 @@
+# Maternidade Plus: app da tentante até o bebê de 1 ano (spec 125). PWA + API; IA pelo llm-access (produtos).
+# Banco: Postgres unificado (banco maternidade, DATABASE_URL). Estado pequeno em /opt/platform/data/maternidade (uid 10001).
+# Acervo (vídeos, 3D, imagens das semanas e artigos, ~200 MB) em /opt/platform/data/maternidade-acervo, só leitura.
+# Segredos em /opt/platform/secrets/maternidade.env (gerado do Infisical rt-produtos/maternidade a cada deploy). Camada B.
+# Deploy: deploy.yml (service=maternidade).
+name: maternidade
+services:
+  web:
+    image: ${MATERNIDADE_IMAGE:?imagem definida pelo scripts/deploy.sh a partir de releases/maternidade.lock}
+    container_name: maternidade
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    env_file:
+      - /opt/platform/secrets/maternidade.env
+    environment:
+      NODE_ENV: production
+      MATERNIDADE_DADOS: /data
+      MATERNIDADE_ACERVO: /acervo
+      MATERNIDADE_VAPID_ASSUNTO: https://maternidade.rangeltech.net
+      PORT: "8787"
+    volumes:
+      - /opt/platform/data/maternidade:/data
+      - /opt/platform/data/maternidade-acervo:/acervo:ro
+    mem_limit: 768m
+    cpus: 1
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/saude').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks: [public, internal]
+    labels:
+      - rt.service=maternidade
+      - rt.layer=B
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.services.maternidade.loadbalancer.server.port=8787
+      - traefik.http.routers.maternidade.rule=Host(`maternidade.rangeltech.net`)
+      - traefik.http.routers.maternidade.entrypoints=websecure
+      - traefik.http.routers.maternidade.tls.certresolver=letsencrypt
+      - traefik.http.routers.maternidade.service=maternidade
+networks:
+  public:
+    external: true
+  internal:
+    external: true

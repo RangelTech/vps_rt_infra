@@ -381,6 +381,14 @@
       "manifest_asset": "release-manifest.json"
     },
     {
+      "service": "maternidade",
+      "repo": "RangelTech/maternidade",
+      "stack": "maternidade",
+      "compose_service": "web",
+      "layer": "B",
+      "manifest_asset": "release-manifest.json"
+    },
+    {
       "service": "cardiocuida",
       "repo": "RangelTech/cardiocuida",
       "stack": "cardiocuida",

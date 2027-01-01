@@ -159,6 +159,10 @@
   "rt-produtos",
   "cardiocuida"
  ],
+ "maternidade.env": [
+  "rt-produtos",
+  "maternidade"
+ ],
  "rangeltech-checkout.env": [
   "rt-produtos",
   "rangeltech-checkout"
