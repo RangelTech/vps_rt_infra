@@ -68,7 +68,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    networks: [internal]
+    # internal: o app chama o serviço; egress: saída para as farmácias (a internal não tem internet)
+    networks: [internal, egress]
     labels:
       - rt.service=maternidade-navegador
       - rt.layer=B
@@ -79,3 +80,6 @@ networks:
     external: true
   internal:
     external: true
+  egress:
+    name: maternidade_egress
+    driver: bridge
