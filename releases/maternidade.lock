@@ -1,0 +1,17 @@
+service=maternidade
+stack=maternidade
+compose_service=web
+image_only=
+layer=B
+repo=RangelTech/maternidade
+version=v0.1.0
+commit=f44c2db
+artifact_url=https://github.com/RangelTech/maternidade/releases/download/v0.1.0/image.tar.gz
+artifact_sha256=e84c6abb6a87cffc9f333623920ec5d41ac991f4ba6d0735b554b6fb815a74fe
+image_id=sha256:a358ab144bb6f32af7b95fdfa22dde87631aac462bb4bec6d277b244e5fbf4df
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=90
+env_required=DATABASE_URL,MATERNIDADE_CHAVE_CONVERSA,MATERNIDADE_VAPID_PUBLICA,MATERNIDADE_VAPID_PRIVADA
+previous_version=
+previous_image_id=
