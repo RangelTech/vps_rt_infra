@@ -386,7 +386,17 @@
       "stack": "maternidade",
       "compose_service": "web",
       "layer": "B",
-      "manifest_asset": "release-manifest.json"
+      "manifest_asset": "release-manifest.json",
+      "tag_prefix": "v"
+    },
+    {
+      "service": "maternidade-navegador",
+      "repo": "RangelTech/maternidade",
+      "stack": "maternidade",
+      "compose_service": "navegador",
+      "layer": "B",
+      "manifest_asset": "release-manifest.navegador.json",
+      "tag_prefix": "navegador-v"
     },
     {
       "service": "cardiocuida",
