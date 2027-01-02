@@ -1,0 +1,17 @@
+service=maternidade-navegador
+stack=maternidade
+compose_service=navegador
+image_only=
+layer=B
+repo=RangelTech/maternidade
+version=navegador-v0.1.0
+commit=8247480
+artifact_url=https://github.com/RangelTech/maternidade/releases/download/navegador-v0.1.0/image.tar.gz
+artifact_sha256=237eed0a73e2c02dea395e521f8262eaf90cdf292a7b90516c3385d353e9a541
+image_id=sha256:8200def823a291d4b6edf4d3d74a77028e82dfeb348c99ad8e6ac36052fab864
+manifest_version=1
+pre_deploy_service=
+healthcheck_timeout=120
+env_required=
+previous_version=
+previous_image_id=
